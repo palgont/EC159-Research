@@ -1,4 +1,4 @@
-#Abstract:
+# Abstract
 Stocks have earned much more than safe government bills for over a
 century. Mehra and Prescott [1985] showed that the standard economic
 model can only explain this gap if investors are far more afraid of risk
@@ -16,3 +16,10 @@ simple average. Finally, I test one explanation, myopic loss aversion.
 An investor who dislikes losses and checks their portfolio every three
 to six months would demand about the premium we see. The puzzle is
 still unsolved.
+
+# Research Question
+Does the equity premium puzzle still hold in U.S. data from
+1990 to 2025? I break this into three parts. First, how much risk aversion does the
+model need, and how sure can we be about that number? Second, can forecasting
+models like the ones used by Saxena [2025] predict the premium? Third, can a well-
+known behavioral explanation, myopic loss aversion, account for the premium?
