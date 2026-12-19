@@ -23,3 +23,11 @@ Does the equity premium puzzle still hold in U.S. data from
 model need, and how sure can we be about that number? Second, can forecasting
 models like the ones used by Saxena [2025] predict the premium? Third, can a well-
 known behavioral explanation, myopic loss aversion, account for the premium?
+
+# Preview
+Stocks beat bills by 9.3 percentage points a year from 1990
+to 2025. To explain this, the model needs a risk-aversion number of at least 29. Even
+the low end of its 95 percent range, 11, is above the usual limit of 10. Quarterly data
+give 23 to 56. Forecasting models do not beat a simple average. Myopic loss aversion
+fits the data well: an investor who checks their portfolio every three to six months
+would want about the premium we observe.
