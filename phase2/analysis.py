@@ -28,8 +28,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import yfinance as yf
-import statsmodels
-import arch
 from statsmodels.tsa.arima.model import ARIMA
 from arch import arch_model
 

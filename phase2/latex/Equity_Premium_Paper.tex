@@ -1,0 +1,574 @@
+% Equity_Premium_Paper.tex
+\documentclass[JEL]{AEA}
+
+\usepackage{natbib}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{makecell}
+
+\draftSpacing{1.5}
+
+\begin{document}
+
+\title{Is the Equity Premium Puzzle Still a Puzzle? U.S. Evidence, 1990--2025}
+
+\shortTitle{Is the Equity Premium Puzzle Still a Puzzle?}
+
+\author{Palgon Tsering
+\thanks{Tsering: Tufts University.}}
+
+\date{\today}
+\pubMonth{December}
+\pubYear{2026}
+\pubVolume{Vol}
+\pubIssue{Issue}
+
+\begin{abstract}
+Stocks have earned much more than safe government bills for over a century. \citet{mehra1985}
+showed that the standard economic model can only explain this gap if investors are far more
+afraid of risk than seems realistic. This is the equity premium puzzle. I ask whether the puzzle
+still holds in U.S. data from 1990 to 2025, a period that includes the 2008 crisis, years of
+near-zero interest rates, COVID, and the 2022 rate hikes. Using free online data, I find that the
+S\&P 500 beat 3-month Treasury bills by 9.3 percentage points a year. The model can only explain
+this if the risk-aversion number, $\gamma$, is at least 29. Economists usually think $\gamma$ is
+between 1 and 10. This result holds up when I measure how uncertain it is (the 95 percent range
+is 11 to 68) and when I use quarterly data (23 to 56). Forecasting models like those in
+\citet{saxena2025} do not predict the premium any better than a simple average. Finally, I test
+one explanation, myopic loss aversion. An investor who dislikes losses and checks their portfolio
+every three to six months would demand about the premium we see. The puzzle is still unsolved.
+\end{abstract}
+
+\maketitle
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+The equity premium is the extra return investors get from stocks compared with a safe
+investment, such as a short-term government bill. Stocks are riskier, so it makes sense that they
+pay more. The puzzle is about how much more. \citet{mehra1985} found that from 1889 to 1978, U.S.
+stocks beat bills by about 6 percentage points a year. But the standard economic model could
+only explain about 0.35 points of that gap. Forty years later, economists still do not agree on
+the answer \citep{mehra2003}.
+
+Figure~\ref{fig:growth} shows how big the gap has been in recent years. One dollar put into the
+S\&P 500 in January 1990 grew to about \$15 by the end of 2025, after inflation. The same dollar
+grew to about \$2 in 10-year Treasury bonds and stayed at about \$1 in Treasury bills.
+
+\begin{figure}[h]
+    \caption{Growth of \$1 Invested in January 1990, After Inflation}
+    \label{fig:growth}
+    \begin{center}
+    \includegraphics[width=0.85\linewidth]{GrowthOfDollar.png}
+    \end{center}
+    \begin{figurenotes}
+    Log scale. S\&P 500 total return index from Yahoo Finance; Treasury yields and inflation from
+    FRED \citep{fred2026, yahoo2026}. Made by the author in Python.
+    \end{figurenotes}
+\end{figure}
+
+A big premium is not a puzzle by itself, because investors should be paid for taking risk. The
+puzzle is that, in the standard model, stocks are only risky if they lose money when people are
+already cutting back on spending. In the data, spending barely moves, so stocks should not look
+very risky. Either investors are far more afraid of risk than economists think, or the model is
+missing something about what investors fear.
+
+\textbf{Research question.} Does the equity premium puzzle still hold in U.S. data from 1990 to
+2025? I break this into three parts. First, how much risk aversion does the model need, and how
+sure can we be about that number? Second, can forecasting models like the ones used by
+\citet{saxena2025} predict the premium? Third, can a well-known behavioral explanation, myopic
+loss aversion, account for the premium?
+
+\textbf{Why this question matters.} The equity premium matters for retirement savings, pension
+funds, and how companies and governments judge investments. If the premium is fair pay for risk,
+investors can expect it to continue. If it comes from how people feel about losses, or from a run
+of good luck, then past returns may promise more than the future will deliver. Testing the model
+on the last 36 years also tells us whether the puzzle was just a feature of older data.
+
+\textbf{Preview of findings.} Stocks beat bills by 9.3 percentage points a year from 1990 to 2025.
+To explain this, the model needs a risk-aversion number of at least 29. Even the low end of its
+95 percent range, 11, is above the usual limit of 10. Quarterly data give 23 to 56. Forecasting
+models do not beat a simple average. Myopic loss aversion fits the data well: an investor who
+checks their portfolio every three to six months would want about the premium we observe.
+
+% ============================================================
+\section{Background: The Standard Model}
+% ============================================================
+
+The standard model is called the consumption capital asset pricing model, or C-CAPM. It
+describes a typical investor who decides how much to spend and how much to invest. Two numbers
+describe this investor: $\gamma$, which measures how much they dislike risk, and $\beta$, which
+measures how patient they are. The key equation of the model is
+%
+\begin{equation}
+1 = E_t\left[M_{t+1} R_{t+1}\right], \qquad M_{t+1} = \beta\left(\frac{C_{t+1}}{C_t}\right)^{-\gamma}.
+\label{eq:euler}
+\end{equation}
+%
+Here $R$ is the return on an investment and $C$ is spending, or consumption. $M$ measures how
+much an extra dollar is worth to the investor. It is high when spending falls, because money is
+most valuable in hard times. So an investment that loses money in hard times must pay more on
+average to be worth holding. Applying \eqref{eq:euler} to stocks and bills gives the model's
+prediction for the premium:
+%
+\begin{equation}
+E[r^S] - r^f + \tfrac{1}{2}\sigma_S^2 \;=\; \gamma\,\mathrm{cov}(r^S, \Delta c)
+\;=\; \gamma\,\rho\,\sigma_S\,\sigma_c .
+\label{eq:ccapm}
+\end{equation}
+%
+In words: the premium equals risk aversion ($\gamma$) times how much stocks move together with
+spending. That second part is the correlation between stocks and spending ($\rho$) times the
+volatility of stocks ($\sigma_S$) times the volatility of spending growth ($\sigma_c$). U.S.
+spending is very smooth, so this product is tiny. To get a premium of several percent, $\gamma$
+has to be far above the range of 1 to 10 that most economists find believable.
+
+\newpage
+% ============================================================
+\section{Related Literature}
+\label{sec:lit}
+% ============================================================
+
+\subsection{The Original Puzzle}
+
+\citet{mehra1985} built on the model of \citet{lucas1978}. They set it up to match U.S. spending
+growth, which averaged 1.8 percent a year. They allowed risk aversion to be at most 10. The
+largest premium the model could produce was 0.35 percent, but the real premium was 6.18 percent.
+The model also could not produce both high stock returns and low bill returns at the same time.
+They concluded that the model was missing something.
+
+\citet{hansen1991} found a simpler way to test the model. Their rule, now called the
+Hansen-Jagannathan bound, says that an investment's reward per unit of risk (its Sharpe ratio)
+cannot be larger than $\gamma$ times the volatility of spending growth. \citet{weil1989} added a
+second problem: if investors really were that afraid of risk, interest rates would be much higher
+than they are. \citet{fama2002} argue that stocks did better after 1950 than investors expected,
+because stock prices rose by surprise. If so, past returns overstate the true premium.
+
+\subsection{Possible Explanations}
+
+\citet{siegel1997} review the main explanations. Using U.S. data back to 1802, the premium is still
+about 5 percent. Some argue that the U.S. is a lucky case, but Germany and Japan also show large
+premiums. Over 20-year periods, stocks were actually less risky than bills after inflation, which
+makes the puzzle even harder to explain. Other ideas include different models of preferences,
+looking only at people who own stocks \citep{mankiw1991}, and habits, where people care about
+spending compared with what they are used to \citep{constantinides1990, campbell1999}. None of
+these fully solves the puzzle.
+
+Siegel and Thaler's favorite explanation is myopic loss aversion, from \citet{benartzi1995}.
+People feel losses about twice as strongly as gains, and they check their investments often. When
+they check often, they see many small losses, which makes stocks feel riskier than they are.
+Benartzi and Thaler show that investors who check about once a year would demand roughly the
+premium we see. A different explanation comes from \citet{rietz1988} and \citet{barro2006}: rare
+disasters, such as the Great Depression or world wars, add risk that normal data do not show.
+
+\subsection{Forecasting the Premium}
+
+\citet{saxena2025} uses daily data on the S\&P 500, the VIX volatility index, and Treasury yields
+from 1990 to 2012. He uses two forecasting models, ARIMA and GARCH. He finds a past premium of 3.4
+to 5.3 percent and forecasts a lower future premium of 1.2 to 3.9 percent. However, many studies,
+such as \citet{welch2008} and \citet{campbell2008}, find that forecasting models usually do no
+better than a simple average of past returns.
+
+\textbf{What this paper adds.} This paper makes three contributions. First, I re-run the
+Mehra-Prescott test on 1990--2025 data, include dividends, and measure how uncertain the results
+are. I also check the results with quarterly data. Second, I repeat Saxena's forecasting approach
+and test how well it predicts years it has not seen, which his paper did not do. Third, I measure
+how much of the premium myopic loss aversion can explain.
+
+% ============================================================
+\section{Data}
+\label{sec:data}
+% ============================================================
+
+All data are free and downloaded with Python. The main sample covers January 1990 to December
+2025, which is 432 months or 36 years. I start in 1990 to match \citet{saxena2025}.
+
+\textbf{Stocks.} I use the monthly S\&P 500 Total Return index (\texttt{\^{}SP500TR}) from Yahoo
+Finance \citep{yahoo2026}. ``Total return'' means it includes dividends. I also download the
+regular S\&P 500 price index (\texttt{\^{}GSPC}), which leaves out dividends, to compare with
+\citet{saxena2025}.
+
+\textbf{Bills and bonds.} I use the 3-month (\texttt{DGS3MO}) and 10-year (\texttt{DGS10})
+Treasury rates from FRED, the Federal Reserve's data website \citep{fred2026}. The monthly bill
+return is last month's 3-month rate divided by 12. The 10-year bond return is calculated from how
+the bond's price changes when its rate moves.
+
+\textbf{Inflation and spending.} I use the Consumer Price Index (\texttt{CPIAUCSL}) to remove
+inflation. For spending, I use real personal spending per person (\texttt{A794RX0Q048SBEA}),
+averaged by year, as \citet{mehra1985} did. For the quarterly tests, I use the same series from
+the Bureau of Economic Analysis \citep{bea2026}, plus spending on nondurable goods and services
+only.
+
+\textbf{Long-run returns.} The loss aversion test needs a long history, so it uses monthly U.S.
+stock and bill returns from 1927 to 2025 from Kenneth French's data library \citep{french2026}.
+
+Table~\ref{tab:descriptives} summarizes the data. After inflation, stocks earned 9.3 percent a
+year, with large swings (a standard deviation of 17 percent). Bills earned only 0.2 percent.
+Dividends add 2.2 percentage points a year. This explains most of the difference between my
+1990--2012 premium and the 3.4 to 5.3 percent that \citet{saxena2025} reports, since his data left
+dividends out.
+
+\begin{table}[h]
+    \caption{Returns and the Equity Premium, Annual Data}
+    \label{tab:descriptives}
+    \begin{center}
+        \begin{tabular}{lccc}
+            \toprule
+             & 1990--2025 & 1990--2012 & 2013--2025 \\
+            \midrule
+            Stock return after inflation, average & 9.3 & 7.4 & 12.7 \\
+            Stock return, standard deviation & 17.0 & 18.1 & 14.8 \\
+            Bill return after inflation & 0.2 & 0.8 & $-$0.9 \\
+            10-year bond return after inflation & 2.6 & 4.9 & $-$1.4 \\
+            Premium over bills (simple average) & 9.3 & 6.7 & 14.0 \\
+            \quad standard error & (2.9) & (3.8) & (4.1) \\
+            Premium over bills (compound growth) & 7.9 & 5.1 & 13.0 \\
+            Premium over 10-year bonds & 6.9 & 2.5 & 14.6 \\
+            Extra return from dividends & 2.2 & 2.3 & 2.1 \\
+            Sharpe ratio (return per unit of risk) & 0.54 & 0.37 & 0.94 \\
+            Years & 36 & 23 & 13 \\
+            \bottomrule
+        \end{tabular}
+
+    \smallskip
+    \footnotesize \textit{Note:} Percent per year, except the Sharpe ratio and years. Data from
+    \citet{yahoo2026} and \citet{fred2026}.
+    \end{center}
+\end{table}
+
+% ============================================================
+\section{Methodology}
+\label{sec:method}
+% ============================================================
+
+\textbf{Testing the model.} Each year, the excess return is the stock return minus the bill
+return, $R^e_t = R^S_t - R^f_t$. The premium is the average of these. Using \eqref{eq:ccapm}, I
+calculate two versions of the risk aversion the model needs:
+%
+\begin{equation}
+\hat\gamma \;=\; \frac{\overline{R^e}}{\widehat{\mathrm{cov}}(R^e,\Delta c)}, \qquad
+\gamma \;\geq\; \frac{\overline{R^e}/\hat\sigma(R^e)}{\hat\sigma(\Delta c)} .
+\label{eq:main}
+\end{equation}
+%
+The left formula uses the actual link between stocks and spending. The right formula is the
+Hansen-Jagannathan bound. It gives the lowest $\gamma$ that could work even in the best case for
+the model, where stocks and spending move perfectly together. Because the actual link is weak and
+hard to measure, the bound is the more reliable number.
+
+To see how uncertain these numbers are, I use a bootstrap. I randomly redraw the 36 years of data,
+with repeats allowed, 10,000 times, and recalculate the numbers each time. The spread of the
+results shows the range of likely values. I then repeat the test with quarterly data, with
+spending on nondurables and services only, without the COVID years 2020--21, and with spending
+measured one quarter later.
+
+\textbf{Forecasting.} I repeat \citet{saxena2025}'s approach in two ways. First, I fit his ARIMA
+and GARCH models to data from 1990 to 2012 and forecast 2013 to 2025 all at once. ARIMA predicts
+the next value from recent values. GARCH predicts how volatile the market will be, using the idea
+that calm and stormy periods tend to cluster. Second, starting in January 2013, I re-fit each model
+every month using only past data and forecast the next month. I compare each model with a simple
+forecast, the average of all past returns, using the out-of-sample $R^2$ of \citet{campbell2008}:
+%
+\begin{equation}
+R^2_{OS} \;=\; 1 - \frac{\sum_t \big(R^e_t - \hat R^e_{t\mid t-1}\big)^2}
+{\sum_t \big(R^e_t - \bar R^e_{t-1}\big)^2}, \qquad
+\sigma_t^2 = \omega + \alpha\,\varepsilon_{t-1}^2 + \beta_G\,\sigma_{t-1}^2 .
+\label{eq:oos}
+\end{equation}
+%
+A positive $R^2_{OS}$ means the model beats the simple average. The second formula is the GARCH
+model: today's volatility depends on yesterday's surprise and yesterday's volatility.
+
+\textbf{Myopic loss aversion.} Following \citet{benartzi1995}, I imagine an investor who checks
+their portfolio every $h$ months and judges each gain or loss $x$ using the value function of
+\citet{tversky1992}:
+%
+\begin{equation}
+v(x) = \begin{cases} x^{\alpha} & x \geq 0 \\ -\lambda(-x)^{\alpha} & x < 0 \end{cases},
+\qquad V_h = \frac{1}{N_h}\sum_{w} v\left(R_{w,h}\right).
+\label{eq:mla}
+\end{equation}
+%
+I use their standard values: $\lambda = 2.25$, meaning losses hurt 2.25 times as much as gains of
+the same size, and $\alpha = 0.88$. $V_h$ is the average value over every $h$-month period in the
+data. I compare $V_h$ for stocks and for bills. The investor prefers stocks when stocks score
+higher. I also work backward: for each $h$, I lower stock returns until the investor is just as
+happy with bills. This gives the premium that each checking frequency would require.
+
+% ============================================================
+\section{Results}
+\label{sec:results}
+% ============================================================
+
+\textbf{The model still fails.} Table~\ref{tab:main} shows the results. Spending grew 1.8 percent a
+year and barely moved, with a standard deviation of 1.8 percent. Its correlation with the premium
+was only 0.07, close to zero. With $\gamma = 10$, the model predicts a premium of just 0.23
+percent, about one-fortieth of the real 9.3 percent (Figure~\ref{fig:predicted}).
+
+The left formula in \eqref{eq:main} gives $\gamma = 400$, but this number is not reliable. Because
+the link between stocks and spending is so weak, it is negative in 37 percent of the bootstrap
+draws. The Hansen-Jagannathan bound is more stable. It says $\gamma$ must be at least 29, with a 95
+percent range of 11 to 68. Even the bottom of that range is above 10, and only 2.1 percent of the
+bootstrap draws fall below 10 (Figure~\ref{fig:boot}). So the puzzle is not just a result of
+having too little data.
+
+\begin{table}[h]
+    \caption{The Mehra-Prescott Test, 1990--2025, Annual Data}
+    \label{tab:main}
+    \begin{center}
+        \begin{tabular}{lcc}
+            \toprule
+             & Estimate & 95\% range \\
+            \midrule
+            Premium over bills (\%) & 9.3 & [3.6, 14.7] \\
+            Average spending growth (\%) & 1.8 & \\
+            Standard deviation of spending growth (\%) & 1.8 & \\
+            Correlation of premium and spending & 0.07 & [$-$0.33, 0.40] \\
+            Model premium if $\gamma = 2$ (\%) & 0.05 & \\
+            Model premium if $\gamma = 10$ (\%) & 0.23 & \\
+            Risk aversion needed, using actual link & 400 & not reliable \\
+            Risk aversion needed, best case (HJ bound) & 29.3 & [10.7, 68.2] \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+\end{table}
+\vspace{-2.2em}
+\begin{tablenotes}
+Ranges come from 10,000 bootstrap redraws of the 36 years. The range for the first risk-aversion
+number is not reliable because the link between stocks and spending changes sign in 37 percent of
+redraws.
+\end{tablenotes}
+
+\begin{figure}
+    \caption{Premium Predicted by the Model versus the Actual Premium}
+    \label{fig:predicted}
+    \begin{center}
+    \includegraphics[width=0.8\linewidth]{PredictedVsActual.png}
+    \end{center}
+    \begin{figurenotes}
+    Gray bars show the premium the model predicts for different values of $\gamma$, using
+    \eqref{eq:ccapm}. The blue bar is the actual 1990--2025 premium.
+    \end{figurenotes}
+\end{figure}
+
+\begin{figure}
+    \caption{Range of the Minimum Risk Aversion Across 10,000 Bootstrap Draws}
+    \label{fig:boot}
+    \begin{center}
+    \includegraphics[width=0.8\linewidth]{BootstrapGamma.png}
+    \end{center}
+    \begin{figurenotes}
+    Each bar counts how many redraws of the 1990--2025 data gave a Hansen-Jagannathan bound in
+    that range. The dashed line marks $\gamma = 10$.
+    \end{figurenotes}
+\end{figure}
+
+\textbf{Quarterly data.} Table~\ref{tab:robust} shows the result does not depend on using yearly
+data. Quarterly data give four times as many data points (144) and a minimum $\gamma$ between 23
+and 56. COVID has a big effect on quarterly spending. Without 2020--21, spending is much
+smoother, and the minimum $\gamma$ rises to 56. Stock prices also seem to move before spending
+does. When I compare each quarter's stock return with the next quarter's spending, the correlation
+rises from 0.03 to 0.39. Even then, the model needs $\gamma$ of about 60, six times the usual
+limit.
+
+\begin{table}[h]
+    \caption{Minimum Risk Aversion with Different Data Choices}
+    \label{tab:robust}
+    \begin{center}
+        \begin{tabular}{lccc}
+            \toprule
+            Data choice (1990--2025) & Premium (\%) & Correlation & Minimum $\gamma$ \\
+            \midrule
+            Yearly data (Table~\ref{tab:main}) & 9.3 & 0.07 & 29.3 \\
+            \midrule
+            Quarterly, total spending & 8.8 & 0.03 & 23.3 \\
+            Quarterly, without 2020--21 & 7.9 & 0.16 & 55.7 \\
+            Quarterly, spending one quarter later & 8.8 & 0.39 & 23.3 \\
+            Quarterly, nondurables and services only & 8.8 & $-$0.03 & 24.1 \\
+            Quarterly, nondurables and services, one quarter later & 8.8 & 0.38 & 24.1 \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+\end{table}
+\vspace{-1em}
+\begin{tablenotes}
+Quarterly spending data from \citet{bea2026}. Quarterly premiums are converted to yearly rates.
+\end{tablenotes}
+
+\newpage
+\textbf{Forecasting the premium.} Forecasts made at the end of 2012 using Saxena's methods were far
+too low. The ARIMA model predicted that stock prices would grow 6.6 percent a year from 2013 to
+2025. They actually grew 12.7 percent a year. The GARCH model forecast a premium of 7.9 percent,
+but the real premium was 13.2 percent.
+
+Table~\ref{tab:forecast} shows the month-by-month test. Neither model does better than the simple
+average in any meaningful way. The out-of-sample $R^2$ is $-1.2$ percent for ARIMA, meaning it
+did slightly worse than the average, and 0.7 percent for GARCH, almost no better. This matches
+\citet{welch2008}. GARCH does capture how volatility clusters, with spikes in 2002, 2008 and 2020
+(Figure~\ref{fig:garch}). But months with higher predicted volatility did not have reliably
+higher returns. GARCH describes the risk, but it does not explain why investors are paid so much
+to take it.
+
+\begin{table}[h]
+    \caption{How Well Each Model Forecast the Monthly Premium, 2013--2025}
+    \label{tab:forecast}
+    \begin{center}
+        \begin{tabular}{lccc}
+            \toprule
+            Model & Average error (\%) & $R^2_{OS}$ (\%) & Average forecast (\% a year) \\
+            \midrule
+            Simple average (benchmark) & 4.12 & 0.0 & 7.6 \\
+            ARIMA & 4.15 & $-$1.2 & 7.7 \\
+            GARCH & 4.11 & 0.7 & 9.3 \\
+            \midrule
+            Actual premium & & & 13.2 \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+\end{table}
+\vspace{-1em}
+\begin{tablenotes}
+Average error is the root mean squared error of the monthly forecast. Models are re-fit using
+only data available at the time of each forecast.
+\end{tablenotes}
+
+\begin{figure}
+    \caption{Forecasts of the Premium and GARCH Volatility}
+    \label{fig:garch}
+    \begin{center}
+    \includegraphics[width=\linewidth]{ForecastsGARCH.png}
+    \end{center}
+    \begin{figurenotes}
+    Left: each model's forecast of the yearly premium, 2013--2025, compared with the actual
+    premium (dashed line). Right: market volatility estimated by GARCH, 1990--2025.
+    \end{figurenotes}
+\end{figure}
+
+\textbf{Myopic loss aversion.} Figure~\ref{fig:mla} compares how a loss-averse investor values
+stocks and bills, depending on how often they check. Using 1927--2025 data, the investor prefers
+stocks only if they check less often than about every 5 months. With 1990--2025 data, the cutoff
+is about 3 months.
+
+Table~\ref{tab:explain} works backward. An investor who checks every month would need a premium of
+18.3 percent to hold stocks. One who checks once a year would need 5.7 percent. One who checks
+every five years would need only 2.4 percent. The actual premium from 1927 to 2025 was 8.9
+percent, which matches an investor who checks every three to six months. Checking once a year
+explains about two-thirds of the premium. \citet{benartzi1995} found a checking period of about one
+year. My shorter period makes sense because I use a simpler version of their method that makes
+rare big losses feel a little less painful. The main message is the same: normal dislike of
+losses, plus checking once or twice a year, explains most of the premium without needing an
+extreme $\gamma$.
+
+\begin{figure}
+    \caption{How a Loss-Averse Investor Values Stocks versus Bills}
+    \label{fig:mla}
+    \begin{center}
+    \includegraphics[width=0.8\linewidth]{LossAversion.png}
+    \end{center}
+    \begin{figurenotes}
+    Value of stocks minus value of bills, from \eqref{eq:mla}, for each checking period. Above zero
+    means the investor prefers stocks. Data from \citet{french2026} and the author's 1990--2025
+    sample.
+    \end{figurenotes}
+\end{figure}
+
+\begin{table}[h]
+    \caption{Premium Needed for Each Checking Period}
+    \label{tab:explain}
+    \begin{center}
+        \begin{tabular}{lc}
+            \toprule
+            Investor checks portfolio every & Premium needed (\%) \\
+            \midrule
+            1 month & 18.3 \\
+            3 months & 10.9 \\
+            6 months & 7.9 \\
+            12 months & 5.7 \\
+            24 months & 3.7 \\
+            60 months & 2.4 \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+\end{table}
+\vspace{-1em}
+\begin{tablenotes}
+The premium at which a loss-averse investor ($\lambda = 2.25$, $\alpha = 0.88$) likes stocks and
+bills equally, using monthly returns from 1927 to 2025 \citep{french2026}. The actual premium over
+this period was 8.9 percent.
+\end{tablenotes}
+
+Figure~\ref{fig:horizon} connects this to the argument of \citet{siegel1997}. Stocks beat bills in
+64 percent of months but in 100 percent of 20-year periods. For a patient investor, stocks look
+safe. That is why such a large premium is hard to explain unless investors focus on short-term
+losses.
+
+\begin{figure}
+    \caption{How Often Stocks Beat Bills, by Holding Period}
+    \label{fig:horizon}
+    \begin{center}
+    \includegraphics[width=0.8\linewidth]{Horizon.png}
+    \end{center}
+    \begin{figurenotes}
+    Share of all periods from 1990 to 2025 in which stocks beat 3-month bills, and in which stocks
+    lost money after inflation.
+    \end{figurenotes}
+\end{figure}
+
+% ============================================================
+\section{Limitations and Further Research}
+\label{sec:discussion}
+% ============================================================
+
+The biggest limitation is the small amount of data. Thirty-six years is not long, and the
+premium's 95 percent range runs from about 4 to 15 percent. The main conclusion still holds,
+because even the low end of the range for the minimum $\gamma$ is above 10. But the exact numbers
+should be read with caution. The link between stocks and spending is too weak to measure, so the
+paper relies on the Hansen-Jagannathan bound instead of the first formula in \eqref{eq:main}.
+
+A second limitation is how spending is measured. National spending data include many households
+that do not own stocks, and the data are smoothed by averaging. \citet{mankiw1991} show that
+stockholders' spending moves more. Data on stockholders' own spending would give a sharper test.
+
+A third limitation is that actual returns may be higher than what investors expected. Interest
+rates fell and stock prices rose a lot after 1990, which boosted returns \citep{fama2002}. The
+U.S. has also been an unusually successful market. Data from other countries, with dividends
+included, would help, but free sources only offer prices.
+
+Finally, the model and tests are simplified. Returns are before taxes, and the bond return is
+calculated from interest rates. The loss aversion test uses standard values for $\lambda$ and
+$\alpha$ instead of estimating them, and it uses a simpler version of the Benartzi-Thaler method.
+Future work could estimate these values from the data and test other explanations, such as habits
+\citep{campbell1999} or rare disasters \citep{barro2006}, on the same data.
+
+% ============================================================
+\section{Policy Implications}
+\label{sec:policy}
+% ============================================================
+
+There are two main takeaways for investors and policymakers.
+
+First, the premium has stayed large through the crises and low interest rates of 1990--2025. The
+best explanation tested here is about how investors feel about losses, not about stocks being
+extremely risky. If that is right, then how often people look at their investments matters.
+Retirement plans and advisers that encourage frequent checking or short-term reports may lead
+savers to hold too little in stocks. Default choices and statements that focus on long-term
+results could help people save more for retirement.
+
+Second, past returns should be used carefully in long-term planning. Pension funds often assume
+future returns will look like past returns. But part of the 1990--2025 premium came from falling
+interest rates and rising stock prices, which cannot continue forever. Forecasting models do not
+reliably predict the premium either. Planning for a range of possible returns is safer than
+relying on one historical number.
+
+Overall, the equity premium puzzle is still alive forty years after \citet{mehra1985}. The
+standard model still needs unrealistic risk aversion, forecasting models do not help, and loss
+aversion over short checking periods explains most of the gap without it.
+
+% ============================================================
+\newpage
+\bibliographystyle{aea}
+\bibliography{references}
+
+\end{document}

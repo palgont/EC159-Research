@@ -1,12 +1,8 @@
 """
-Equity Premium Puzzle: Analysis using CCAPM model
+Equity Premium Puzzle: Phase 1 analysis
 Data: Yahoo Finance (S&P 500 total return) + FRED (T-bills, 10Y Treasury, CPI, real consumption)
-Outputs:
-    - real growth of $1 invested 1990-2025(log scale)
-    - annual eequity premium(1990-2025)
-    - consumption model vs data (annual equity premium)
-    - longer holding periods(premium | loss)
-    - consumption movement across varying equity premium
+Run:  python equity_premium.py      (needs: pandas, numpy, matplotlib, yfinance, pandas-datareader)
+Outputs go to ./output/ (CSV tables + PNG charts)
 """
 import os
 import numpy as np
